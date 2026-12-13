@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Побег Серёжи</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; background: #101426; color: white; font-family: system-ui, sans-serif; }
+    body { min-height: 100dvh; display: grid; place-items: center; padding: 18px; }
+    main { width: min(100%, 520px); text-align: center; }
+    h1 { margin-bottom: 8px; }
+    .card { background: #202944; border: 1px solid #3c4b70; border-radius: 18px; padding: 22px; }
+    button { border: 0; border-radius: 12px; padding: 14px 20px; font-size: 17px; font-weight: 700; background: #ff477e; color: white; }
+    p { line-height: 1.5; color: #d7def2; }
+    .note { font-size: 13px; color: #aab6d3; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>🏃 Побег Серёжи</h1>
+      <p>Telegram Mini App подключён правильно.</p>
+      <p>Здесь будет сама игра. Загруженный файл пока содержит только часть JavaScript: в нём нет игрового цикла, отрисовки и CSS, поэтому вставить игру целиком пока невозможно.</p>
+      <p class="note">Когда добавим полный исходный HTML/CSS/JS, эта заглушка будет заменена игрой.</p>
+      <button id="close">Закрыть игру</button>
+    </div>
+  </main>
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    document.getElementById('close').addEventListener('click', () => {
+      if (tg) tg.close();
+    });
+  </script>
+</body>
+</html>
